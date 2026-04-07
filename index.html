@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1a1a2e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Courier New', monospace;
+      color: #eee;
+    }
+    #game-container {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .side-panel {
+      width: 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-box {
+      background: #16213e;
+      border: 2px solid #0f3460;
+      border-radius: 6px;
+      padding: 10px;
+    }
+    .panel-box h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #e94560;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .panel-box .value {
+      font-size: 18px;
+      text-align: center;
+      color: #fff;
+    }
+    canvas {
+      border: 2px solid #0f3460;
+      border-radius: 4px;
+    }
+    #hold-canvas, #next-canvas {
+      display: block;
+      margin: 0 auto;
+    }
+    #controls {
+      font-size: 10px;
+      color: #888;
+      line-height: 1.8;
+    }
+    #controls kbd {
+      background: #0f3460;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #e94560;
+    }
+    #game-over-overlay {
+      display: none;
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 10;
+    }
+    #game-over-overlay.visible { display: flex; }
+    #game-over-overlay h2 { font-size: 36px; color: #e94560; }
+    #game-over-overlay p { font-size: 14px; color: #ccc; }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <div class="side-panel">
+      <div class="panel-box">
+        <h3>Hold</h3>
+        <canvas id="hold-canvas" width="80" height="60"></canvas>
+      </div>
+      <div class="panel-box">
+        <h3>Score</h3>
+        <div class="value" id="score">0</div>
+      </div>
+      <div class="panel-box">
+        <h3>Level</h3>
+        <div class="value" id="level">1</div>
+      </div>
+      <div class="panel-box">
+        <h3>Lines</h3>
+        <div class="value" id="lines">0</div>
+      </div>
+      <div id="controls" class="panel-box">
+        <h3>Controls</h3>
+        <kbd>←</kbd> <kbd>→</kbd> Move<br>
+        <kbd>↓</kbd> Soft drop<br>
+        <kbd>Space</kbd> Hard drop<br>
+        <kbd>↑</kbd> / <kbd>Z</kbd> Rotate<br>
+        <kbd>C</kbd> Hold<br>
+        <kbd>P</kbd> Pause<br>
+        <kbd>R</kbd> Restart
+      </div>
+    </div>
+
+    <div style="position: relative;">
+      <canvas id="board-canvas" width="300" height="600"></canvas>
+      <div id="game-over-overlay">
+        <h2>GAME OVER</h2>
+        <p>Press <kbd style="background:#0f3460;padding:2px 8px;border-radius:3px;color:#e94560;">R</kbd> to restart</p>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="panel-box">
+        <h3>Next</h3>
+        <canvas id="next-canvas" width="80" height="320"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/renderer.ts"></script>
+</body>
+</html>
